@@ -1,42 +1,6 @@
-<!DOCTYPE html>
-
-<html data-theme="light" lang="en">
-<head>
-<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<meta content="CAIR — Customer Acquisition, Intelligence &amp; Relationships by Hewli Systems" name="description"/>
-<title>CAIR · Hewli Systems</title><link href="assets/styles.css" rel="stylesheet"/>
-</head>
-<body>
-<div aria-live="polite" class="status" id="status" role="status"></div>
-<main class="login-view" id="loginView">
-<section aria-label="CAIR introduction" class="brand-panel">
-<div><span class="brand-mark">C</span><p class="eyebrow">Hewli Systems</p><h1>CAIR</h1><p class="brand-subtitle">Customer Acquisition,<br/>Intelligence &amp; Relationships</p></div>
-<p class="brand-message">A calmer way to turn opportunity into lasting customer value.</p>
-</section>
-<section class="login-panel">
-<button aria-label="Switch colour theme" class="theme-toggle login-theme" data-theme-toggle=""><span aria-hidden="true">◐</span></button>
-<form class="login-card" id="loginForm">
-<div><p class="eyebrow accent">Welcome to CAIR</p><h2>Sign in to your workspace</h2><p class="muted">Use your Hewli Systems account to continue.</p></div>
-<label>Email address<input autocomplete="username" id="email" name="email" placeholder="name@hewlisystems.com" required="" type="email"/></label>
-<label>Password<input autocomplete="current-password" id="password" name="password" placeholder="Enter your password" required="" type="password"/></label>
-<button class="primary-button" type="submit">Sign in</button>
-<p class="helper" id="configNote">Connect a Supabase project to enable sign-in.</p>
-</form>
-</section>
-</main>
-<div class="app-view" hidden="" id="appView">
-<aside class="sidebar" id="sidebar">
-<div class="sidebar-brand"><span class="brand-mark small">C</span><div><strong>CAIR</strong><small>Hewli Systems</small></div><button aria-label="Close menu" class="icon-button mobile-only" id="closeNav">×</button></div>
-<nav aria-label="Main navigation" id="mainNav"></nav>
-<div class="sidebar-foot"><div class="user-avatar" id="avatar">U</div><div class="user-copy"><strong id="userName">User</strong><small id="userRole">Role</small></div><button aria-label="Sign out" class="icon-button" id="signOut" title="Sign out">↪</button></div>
-</aside>
-<div class="scrim" hidden="" id="scrim"></div>
-<section class="workspace">
-<header class="topbar"><button aria-label="Open menu" class="icon-button mobile-only" id="openNav">☰</button><div><p class="eyebrow" id="sectionEyebrow">Workspace</p><h1 id="pageTitle">Dashboard</h1></div><div class="top-actions"><button aria-label="Switch colour theme" class="theme-toggle" data-theme-toggle="">◐</button><span class="role-chip" id="roleChip">Role</span></div></header>
-<main class="page-content" id="pageContent" tabindex="-1"></main>
-</section>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/config.js"></script><script src="js/app.js"></script>
-</body>
-</html>
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="CAIR — Customer Acquisition, Intelligence & Relationships by Hewli Systems"><title>CAIR · Hewli Systems</title><link rel="stylesheet" href="assets/styles.css"></head><body>
+<div id="status" class="status" role="status" aria-live="polite"></div><div id="loadingView" class="loading-view"><span class="spinner"></span><p>Preparing CAIR…</p></div>
+<main id="loginView" class="login-view" hidden><section class="brand-panel" aria-label="CAIR introduction"><div><span class="brand-mark">C</span><p class="eyebrow">Hewli Systems</p><h1>CAIR</h1><p class="brand-subtitle">Customer Acquisition,<br>Intelligence &amp; Relationships</p></div><p class="brand-message">A calmer way to turn opportunity into lasting customer value.</p></section><section class="login-panel"><button class="theme-toggle login-theme" data-theme-toggle aria-label="Switch colour theme">◐</button><form id="loginForm" class="login-card"><div><p class="eyebrow accent">Welcome to CAIR</p><h2>Sign in to your workspace</h2><p class="muted">Use your authorised business account to continue.</p></div><label>Email address<input id="email" name="email" type="email" autocomplete="username" required></label><label>Password<input id="password" name="password" type="password" autocomplete="current-password" required></label><button class="primary-button" type="submit">Sign in</button><p id="authMessage" class="helper" aria-live="polite"></p></form></section></main>
+<div id="appView" class="app-view" hidden><aside id="sidebar" class="sidebar"><div class="sidebar-brand"><span class="brand-mark small">C</span><div><strong>CAIR</strong><small>Hewli Systems</small></div><button id="closeNav" class="icon-button mobile-only" aria-label="Close menu">×</button></div><nav id="mainNav" aria-label="Main navigation"></nav><div class="sidebar-foot"><div class="user-avatar" id="avatar">U</div><div class="user-copy"><strong id="userName">User</strong><small id="userRole">Role</small></div><button id="signOut" class="icon-button" aria-label="Sign out" title="Sign out">↪</button></div></aside><div id="scrim" class="scrim" hidden></div><section class="workspace"><header class="topbar"><button id="openNav" class="icon-button mobile-only" aria-label="Open menu">☰</button><div><p class="eyebrow">Commercial workspace</p><h1 id="pageTitle">Dashboard</h1></div><div class="top-actions"><button class="theme-toggle" data-theme-toggle aria-label="Switch colour theme">◐</button><span class="role-chip" id="roleChip">Role</span></div></header><main id="pageContent" class="page-content" tabindex="-1"></main></section></div>
+<dialog id="recordDialog" class="record-dialog"><form id="recordForm" method="dialog"><div class="dialog-head"><div><p class="eyebrow" id="dialogEyebrow">Record</p><h2 id="dialogTitle">Add record</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div><div id="formFields" class="form-grid"></div><div class="dialog-actions"><button class="secondary-button" value="cancel">Cancel</button><button id="saveRecord" class="primary-button" value="default">Save</button></div></form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/config.js"></script><script src="js/app.js"></script></body></html>

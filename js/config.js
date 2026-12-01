@@ -1,5 +1,4 @@
-// Local safe default. Replace with values from config.example.js for a real Supabase project.
 window.CAIR_CONFIG = Object.freeze({
-  supabaseUrl: '',
-  supabaseAnonKey: ''
+  supabaseUrl: 'https://zcbncdnyaszxlxpwktli.supabase.co',
+  supabaseAnonKey: 'sb_publishable_EIr9uhkncQZAmYPKqXQjqQ_Y0bR0mZZ'
 });
