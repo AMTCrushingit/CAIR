@@ -34,7 +34,6 @@ Run `supabase/tests/role_boundaries.sql` in a non-production project's SQL Edito
 
 This test has not been represented as passed until it is actually executed against your hosted project.
 
-Run `supabase/tests/safe_deletion.sql` after all migrations to verify deletion permissions and protection of related records. Lead and organization deletion is blocked while any records reference them; no RLS policies are changed by the deletion migration.
 
 ## View without Node or local database software
 The UI is a static site. From this directory, any basic static server works; no Node dependency is required. For example, if Python is available:
