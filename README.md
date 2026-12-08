@@ -20,7 +20,7 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). The browser uses only a Supa
 
 ## Configure Supabase
 1. Create a hosted Supabase project.
-2. Open **SQL Editor** and run `supabase/migrations/202612010001_cair_phase1.sql`.
+2. Open **SQL Editor** and run the files in `supabase/migrations/` in filename order. Apply `202612080001_safe_lead_organization_delete.sql` before deploying the lead and organization delete actions.
 3. In **Authentication > URL Configuration**, set the hosted site URL and permitted redirect URLs.
 4. Keep public sign-up disabled. Create four test users in **Authentication > Users**.
 5. Copy `supabase/seed_demo_users.sql`, replace its placeholder UUIDs with the new user IDs, and run it once.
@@ -33,6 +33,7 @@ Run `supabase/tests/role_boundaries.sql` in a non-production project's SQL Edito
 `PASS — four-role RLS boundary assertions completed`
 
 This test has not been represented as passed until it is actually executed against your hosted project.
+
 
 ## View without Node or local database software
 The UI is a static site. From this directory, any basic static server works; no Node dependency is required. For example, if Python is available:
