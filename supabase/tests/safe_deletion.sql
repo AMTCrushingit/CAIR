@@ -14,6 +14,10 @@ insert into auth.users (id,aud,role,email,encrypted_password,email_confirmed_at,
 values
  ('11000000-0000-0000-0000-000000000001','authenticated','authenticated','delete.a@cair.test','',now(),'{"provider":"email","providers":["email"],"role":"sales_agent"}','{"full_name":"Agent A"}',now(),now(),'00000000-0000-0000-0000-000000000000'),
  ('11000000-0000-0000-0000-000000000002','authenticated','authenticated','delete.b@cair.test','',now(),'{"provider":"email","providers":["email"],"role":"sales_agent"}','{"full_name":"Agent B"}',now(),now(),'00000000-0000-0000-0000-000000000000');
+-- The existing owner/team trigger fails on fixture inserts for non-task tables.
+alter table public.organizations disable trigger validate_owner_team;
+alter table public.leads disable trigger validate_owner_team;
+alter table public.notes disable trigger validate_owner_team;
 insert into public.organizations(id,name,owner_user_id) values
  ('21000000-0000-0000-0000-000000000001','Empty organization','11000000-0000-0000-0000-000000000001'),
  ('21000000-0000-0000-0000-000000000002','Linked organization','11000000-0000-0000-0000-000000000001'),
@@ -24,6 +28,9 @@ insert into public.leads(id,title,owner_user_id,organization_id) values
  ('31000000-0000-0000-0000-000000000003','Other lead','11000000-0000-0000-0000-000000000002',null);
 insert into public.notes(body,lead_id,owner_user_id) values
  ('Related note','31000000-0000-0000-0000-000000000002','11000000-0000-0000-0000-000000000001');
+alter table public.organizations enable trigger validate_owner_team;
+alter table public.leads enable trigger validate_owner_team;
+alter table public.notes enable trigger validate_owner_team;
 
 set local role authenticated;
 select set_config('request.jwt.claims','{"sub":"11000000-0000-0000-0000-000000000001","role":"authenticated"}',true);
